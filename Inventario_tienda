@@ -1,0 +1,66 @@
+# Nombre de Estudiante: Andrea Katerin Florez Panama 
+# Grupo: 213022_436
+# Programa: Ingenieria de Sistemas 
+# Centro: Sogamoso
+
+# MATRIZ DE INVENTARIO
+
+inventario = (
+    (201, "maiz", 12, 25),
+    (202, "garbanzos", 18, 30),
+    (203, "avena", 35, 20),
+    (204, "panela", 7, 20),
+    (205, "harina", 14, 28),
+    (206, "cafe", 9, 24)
+)
+
+# Funcion para calcular el reabastecimiento
+def calcular_pedido(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+        return cantidad
+    else:
+        return 0
+
+
+# Lista para guardar los pedidos
+pedidos = []
+
+# Recorrer el inventario
+for producto in inventario:
+
+    codigo = producto[0]
+    nombre = producto[1]
+    stock_actual = producto[2]
+    stock_minimo = producto[3]
+
+    cantidad_pedir = calcular_pedido(
+        stock_actual, stock_minimo
+    )
+
+    if cantidad_pedir > 0:
+        pedidos.append(
+            (codigo, nombre, cantidad_pedir)
+        )
+
+
+# Mostrar el reporte
+print("================================")
+print("     REPORTE DE INVENTARIO")
+print("================================")
+
+if len(pedidos) > 0:
+
+    for pedido in pedidos:
+        print("Codigo:", pedido[0])
+        print("Producto:", pedido[1])
+        print("Cantidad a pedir:", pedido[2])
+        print("--------------------------------")
+
+else:
+    print("No hay productos pendientes de pedido.")
+
+print("Total de productos por pedir:", len(pedidos))
+print("================================")
+print("Fin del reporte")
